@@ -1,0 +1,651 @@
+<!--
+  AMIRUL ISLAM JOY - PORTFOLIO
+  Upload this whole folder (index.html + images folder) to Netlify Drop or GitHub Pages.
+  Edit text in this file with Notepad or VS Code. Keep the images folder next to index.html.
+-->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Amirul Islam Joy Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+:root{--ink:#0A1224;--blue:#2559E8;--blue-d:#1B45B8;--sky:#7DB4FF;--ice:#EAF1FF;--paper:#F6F8FC;--muted:#4A5872;--line:#DDE5F2;--soft:#B7C6E0}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:'Inter',system-ui,sans-serif;font-size:16px;line-height:1.6;overflow-x:hidden}
+a{color:var(--blue)}
+h1,h2,h3{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;margin:0;text-wrap:balance}
+p{margin:0}
+ul{margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,5vw,48px)}
+.sec{padding:clamp(56px,8vw,112px) 0}
+.eyebrow{font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--blue)}
+.h2{font-size:clamp(32px,4.6vw,60px);line-height:1.02;letter-spacing:-.03em}
+.head{display:flex;flex-direction:column;gap:14px;max-width:780px;margin-bottom:clamp(32px,5vw,56px)}
+.row{display:flex;flex-wrap:wrap}
+.col{min-width:0}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;min-height:52px;padding:0 28px;border-radius:999px;font-weight:600;text-decoration:none;transition:transform .25s,background .25s}
+.btn-white{background:#fff;color:var(--ink)}
+.btn-white:hover{background:var(--ice);transform:translateY(-2px)}
+.btn-ghost{color:#fff;border:1.5px solid rgba(255,255,255,.4)}
+.btn-ghost:hover{background:rgba(255,255,255,.1)}
+
+/* Hero */
+.hero{color:#fff;background-color:var(--ink);background-image:radial-gradient(60% 55% at 82% 18%,rgba(37,89,232,.55),rgba(37,89,232,0) 70%),radial-gradient(45% 45% at 8% 95%,rgba(125,180,255,.2),rgba(125,180,255,0) 70%),radial-gradient(rgba(255,255,255,.08) 1px,rgba(255,255,255,0) 1px);background-size:auto,auto,30px 30px;padding:20px 0 clamp(48px,7vw,96px)}
+.nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 20px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:28px;padding:8px 12px 8px 18px;margin-bottom:clamp(40px,6vw,72px)}
+.brand{display:inline-flex;align-items:center;gap:12px;color:#fff;text-decoration:none;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:18px;min-height:44px}
+.logo{width:36px;height:36px;border-radius:11px;background:var(--blue);display:flex;align-items:center;justify-content:center;font-size:14px}
+.links{display:flex;flex-wrap:wrap;align-items:center;gap:0 24px;font-size:15px;font-weight:500}
+.links a{color:#D5E2FA;text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
+.links a:hover{color:var(--sky)}
+.links a.cta{background:#fff;color:var(--ink);font-weight:600;border-radius:999px;padding:0 22px}
+.links a.cta:hover{background:var(--ice)}
+.hero-grid{display:flex;flex-wrap:wrap;align-items:center;gap:56px}
+.hero-text{flex:1 1 500px;min-width:0;display:flex;flex-direction:column;gap:26px}
+.pill{display:inline-flex;align-items:center;gap:10px;align-self:flex-start;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:999px;padding:6px 16px 6px 12px;font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#CFE0FF}
+.pill i{width:8px;height:8px;border-radius:50%;background:var(--sky)}
+.hero h1{font-size:clamp(44px,7.2vw,96px);line-height:.98;letter-spacing:-.035em}
+.hero h1 span{color:var(--sky)}
+.sub{font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:clamp(22px,2.6vw,32px);line-height:1.2;letter-spacing:-.01em}
+.lead{max-width:58ch;font-size:18px;color:var(--soft)}
+.btns{display:flex;flex-wrap:wrap;gap:12px;padding-top:6px}
+.card-glass{flex:1 1 400px;min-width:0;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);border-radius:28px;padding:clamp(18px,2.4vw,28px);display:flex;flex-direction:column;gap:18px}
+.mono{font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.1em;text-transform:uppercase}
+.tag-out{font-size:11px;color:var(--soft);border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:3px 10px}
+.chart{position:relative}
+.chart svg{display:block;width:100%;height:auto}
+.chip{position:absolute;background:var(--ink);border:1px solid rgba(255,255,255,.22);border-radius:14px;padding:8px 14px;font-size:14px;font-weight:600;color:#fff;box-shadow:0 12px 28px rgba(0,0,0,.35)}
+.chip b{color:var(--sky)}
+.chip.a{left:8px;top:18%;animation:floaty 5s ease-in-out infinite}
+.chip.b{right:8px;bottom:14%;animation:floaty 6.5s 1s ease-in-out infinite}
+.mini{display:flex;flex-wrap:wrap;gap:10px}
+.mini div{flex:1 1 90px;min-width:0;background:rgba(255,255,255,.07);border-radius:14px;padding:12px 14px}
+.mini strong{display:block;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:26px;line-height:1}
+.mini span{display:block;font-size:12px;color:var(--soft);padding-top:4px}
+
+/* Marquee */
+.strip{background:var(--blue);color:#fff;overflow:hidden;padding:18px 0}
+.track{display:flex;width:max-content;animation:marquee 38s linear infinite;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:clamp(20px,2.4vw,28px);letter-spacing:-.01em}
+.track div{display:flex;align-items:center;gap:32px;padding-right:32px;white-space:nowrap}
+.track i{width:10px;height:10px;background:#BFD6FF;transform:rotate(45deg)}
+
+/* Impact */
+.nums{display:flex;flex-wrap:wrap}
+.num{flex:1 1 240px;min-width:0;border-top:2px solid var(--ink);padding:20px 24px 28px 0;display:flex;flex-direction:column;gap:8px}
+.big{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:clamp(72px,9vw,132px);line-height:.9;letter-spacing:-.04em}
+.big span{color:var(--blue)}
+.num b{font-size:18px}
+.num p{color:var(--muted)}
+
+/* About */
+.about{background:#fff}
+.about-grid{display:flex;flex-wrap:wrap;align-items:flex-start;gap:clamp(32px,5vw,72px)}
+.photo{flex:1 1 320px;min-width:0;max-width:460px;aspect-ratio:4/5;background-color:var(--ice);background-image:radial-gradient(rgba(37,89,232,.22) 1.2px,rgba(37,89,232,0) 1.2px);background-size:22px 22px;border:1.5px dashed var(--sky);border-radius:32px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;padding:24px;overflow:hidden}
+.photo strong{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:clamp(64px,9vw,112px);line-height:1;letter-spacing:-.04em;color:var(--blue)}
+.photo span{font-size:14px;color:var(--blue-d)}
+.photo img{width:100%;height:100%;object-fit:cover}
+.about-text{flex:2 1 460px;min-width:0;display:flex;flex-direction:column;gap:32px}
+.about-text p{max-width:62ch;font-size:18px;color:var(--muted)}
+.info{display:flex;flex-wrap:wrap;gap:20px}
+.box{flex:1 1 280px;min-width:0;background:var(--paper);border-radius:24px;padding:26px}
+.box .mono{color:var(--muted);display:block;padding-bottom:8px}
+.box h3{font-size:22px;line-height:1.2;letter-spacing:-.01em;padding-bottom:6px}
+.box small{display:block;font-size:14px;font-weight:600;color:var(--blue-d);padding-top:4px}
+.lang{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid var(--line)}
+.lang:last-child{border-bottom:0}
+.lang b{font-weight:600}
+.lang span{color:var(--muted)}
+
+/* Services */
+.bento{display:flex;flex-wrap:wrap;gap:20px}
+.svc{min-width:0;border-radius:28px;padding:clamp(24px,3vw,34px);display:flex;flex-direction:column;justify-content:space-between;gap:30px;transition:transform .35s,box-shadow .35s}
+.svc:hover{transform:translateY(-6px);box-shadow:0 24px 48px rgba(10,18,36,.18)}
+.svc .top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.svc h3{font-size:26px;line-height:1.1;letter-spacing:-.02em;padding-bottom:10px}
+.svc p{font-size:16px}
+.svc.big-blue{flex:2 1 560px;min-height:300px;background:var(--blue);color:#fff}
+.svc.big-blue h3{font-size:clamp(28px,3.4vw,40px);line-height:1.05}
+.svc.big-blue p{color:#E4EDFF;font-size:17px;max-width:52ch}
+.svc.dark{flex:1 1 300px;min-height:300px;background:var(--ink);color:#fff}
+.svc.dark p{color:var(--soft)}
+.svc.ice{flex:1 1 300px;min-height:260px;background:var(--ice)}
+.svc.ice p{color:#3B4A66}
+.svc.white{flex:1 1 300px;min-height:260px;background:#fff;border:1px solid var(--line)}
+.svc.white p{color:var(--muted)}
+.svc.wide{flex:1 1 100%;background:var(--ink);color:#fff;flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.svc.wide .txt{flex:1 1 420px;min-width:0}
+.svc.wide p{color:var(--soft);max-width:60ch}
+.svc.wide .chips{flex:1 1 280px;min-width:0;display:flex;flex-wrap:wrap;gap:8px}
+.svc.wide .chips span{font-size:14px;font-weight:500;color:#D5E2FA;border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:6px 14px}
+.k{font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.1em;text-transform:uppercase}
+.svc.big-blue .k{color:#CFE0FF}
+.svc.dark .k,.svc.wide .k{color:var(--sky)}
+.svc.ice .k,.svc.white .k{color:var(--blue-d)}
+.ico{width:40px;height:40px;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.svc.big-blue .ico{stroke:#fff;width:44px;height:44px}
+.svc.dark .ico,.svc.wide .ico{stroke:var(--sky)}
+.svc.ice .ico,.svc.white .ico{stroke:var(--blue)}
+
+/* Experience */
+.exp{background:#fff}
+.exp-grid{display:flex;flex-wrap:wrap;gap:clamp(32px,5vw,72px)}
+.exp-side{flex:1 1 300px;min-width:0;display:flex;flex-direction:column;gap:14px}
+.exp-main{flex:2 1 520px;min-width:0;border-top:2px solid var(--ink);padding-top:28px;display:flex;flex-direction:column;gap:22px}
+.exp-top{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:12px}
+.exp-top h3{font-size:clamp(24px,3vw,34px);line-height:1.1;letter-spacing:-.02em}
+.exp-top p{font-size:18px;color:var(--muted)}
+.date{font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--blue-d);background:var(--ice);border-radius:999px;padding:7px 16px;white-space:nowrap}
+.exp-main ul{padding-left:22px;display:flex;flex-direction:column;gap:12px;font-size:18px}
+
+/* Projects */
+.projects{color:#fff;background-color:var(--ink);background-image:radial-gradient(50% 30% at 90% 6%,rgba(37,89,232,.4),rgba(37,89,232,0) 70%),radial-gradient(rgba(255,255,255,.06) 1px,rgba(255,255,255,0) 1px);background-size:auto,30px 30px}
+.projects .eyebrow{color:var(--sky)}
+.projects .head p{font-size:18px;color:var(--soft)}
+.projects-list{display:flex;flex-direction:column;gap:clamp(24px,4vw,40px)}
+.proj{background:#101B33;border:1px solid rgba(255,255,255,.12);border-radius:32px;padding:clamp(20px,3vw,40px);display:flex;flex-wrap:wrap;align-items:center;gap:clamp(24px,4vw,48px);transition:transform .35s,border-color .35s}
+.proj:hover{transform:translateY(-6px);border-color:rgba(125,180,255,.55)}
+.media{flex:1.1 1 440px;min-width:0;display:flex;flex-direction:column;gap:12px}
+.browser{background:var(--ink);border:1px solid rgba(255,255,255,.14);border-radius:18px;overflow:hidden}
+.bar{display:flex;align-items:center;gap:8px;padding:10px 14px;border-bottom:1px solid rgba(255,255,255,.1)}
+.bar i{width:10px;height:10px;border-radius:50%;background:#3A4A68}
+.bar em{margin-left:8px;flex:1;min-width:0;font-style:normal;font-family:'JetBrains Mono',monospace;font-size:11px;color:#8FA2C2;background:rgba(255,255,255,.06);border-radius:999px;padding:3px 12px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.shot{aspect-ratio:16/10;display:flex;align-items:center;justify-content:center;text-align:center;padding:8px;color:#8FA2C2;font-size:14px;overflow:hidden;background-image:radial-gradient(rgba(125,180,255,.18) 1.2px,rgba(125,180,255,0) 1.2px);background-size:22px 22px}
+.shot img{width:100%;height:100%;object-fit:cover;display:block}
+.thumbs{display:flex;flex-wrap:wrap;gap:12px}
+.thumb{flex:1 1 140px;min-width:0;aspect-ratio:16/10;background:var(--ink);border:1.5px dashed #34476A;border-radius:14px;display:flex;align-items:center;justify-content:center;text-align:center;padding:8px;color:#8FA2C2;font-size:13px;overflow:hidden}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.ptext{flex:1 1 340px;min-width:0;display:flex;flex-direction:column;gap:18px}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tags span{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#BFD6FF;background:rgba(125,180,255,.14);border-radius:999px;padding:5px 12px}
+.ptext h3{font-size:clamp(28px,3.4vw,42px);line-height:1.04;letter-spacing:-.025em}
+.ptext>p{color:var(--soft);font-size:17px}
+.ptext ul{padding-left:20px;display:flex;flex-direction:column;gap:8px;color:#E4EBF5}
+
+/* Skills */
+.skills{display:flex;flex-wrap:wrap;gap:20px}
+.skill{flex:1 1 280px;min-width:0;background:#fff;border:1px solid var(--line);border-radius:28px;padding:28px;display:flex;flex-direction:column;gap:18px;transition:transform .35s,box-shadow .35s}
+.skill:hover{transform:translateY(-6px);box-shadow:0 24px 48px rgba(10,18,36,.12)}
+.skill h3{font-size:22px;letter-spacing:-.01em}
+.chips2{display:flex;flex-wrap:wrap;gap:8px}
+.chips2 span{font-size:14px;font-weight:500;color:var(--blue-d);background:var(--ice);border-radius:999px;padding:6px 14px}
+
+/* Contact */
+.contact{color:#fff;background-color:var(--blue);background-image:radial-gradient(rgba(255,255,255,.2) 1.3px,rgba(255,255,255,0) 1.3px);background-size:28px 28px;padding:clamp(64px,9vw,128px) 0}
+.contact .eyebrow{color:#CFE0FF}
+.contact h2{font-size:clamp(44px,8vw,112px);line-height:.95;letter-spacing:-.04em}
+.contact .head{max-width:960px;gap:20px}
+.contact .head p{max-width:56ch;font-size:19px;color:#E4EDFF}
+.cards{display:flex;flex-wrap:wrap;align-items:stretch;gap:16px}
+.mail{flex:2 1 380px;min-width:0;background:#fff;color:var(--ink);text-decoration:none;border-radius:28px;padding:26px 30px;display:flex;flex-direction:column;gap:6px;transition:background .25s}
+.mail:hover{background:var(--ice)}
+.mail .mono{color:var(--blue-d)}
+.mail strong{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:clamp(22px,3.2vw,38px);letter-spacing:-.02em;overflow-wrap:anywhere}
+.info-card{flex:1 1 240px;min-width:0;background:rgba(10,18,36,.35);border:1px solid rgba(255,255,255,.22);border-radius:28px;padding:26px 30px;display:flex;flex-direction:column;gap:6px}
+.info-card .mono{color:#CFE0FF}
+.info-card strong{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:clamp(20px,2.4vw,28px);letter-spacing:-.01em}
+
+footer{background:var(--ink);color:#8FA2C2;font-size:14px}
+footer .wrap{padding-top:28px;padding-bottom:28px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+
+
+/* Gallery */
+.shot{aspect-ratio:2/1;display:block;width:100%;border:0;padding:0;margin:0;cursor:zoom-in;background-color:#0A1224;font:inherit}
+.shot.ph{display:flex;align-items:center;justify-content:center;cursor:default}
+.shot img{width:100%;height:100%;object-fit:contain;display:block;background:#fff}
+button.thumb{padding:0;cursor:pointer;border:1.5px solid #34476A;font:inherit;transition:border-color .2s,transform .2s}
+button.thumb:hover{border-color:var(--sky);transform:translateY(-2px)}
+button.thumb.is-on{border-color:var(--sky);box-shadow:0 0 0 2px rgba(125,180,255,.35)}
+.thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:10px}
+.thumb{aspect-ratio:2/1;flex:none}
+.thumb img{object-fit:cover}
+.shot:focus-visible,.thumb:focus-visible,.lb button:focus-visible{outline:3px solid var(--sky);outline-offset:3px}
+/* Lightbox */
+.lb{position:fixed;inset:0;background:rgba(5,10,22,.94);display:none;align-items:center;justify-content:center;padding:clamp(12px,4vw,40px);z-index:99;cursor:zoom-out}
+.lb.on{display:flex}
+.lb img{max-width:100%;max-height:100%;border-radius:12px;background:#fff;display:block}
+.lb button{position:absolute;top:max(14px,env(safe-area-inset-top,0px));right:14px;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.1);color:#fff;font-size:22px;line-height:1;cursor:pointer}
+.lb button:hover{background:rgba(255,255,255,.22)}
+/* Profile photo */
+.photo.has{border:0;padding:0;background:var(--ink);position:relative;display:block;box-shadow:0 30px 60px rgba(10,18,36,.22)}
+.photo.has img{width:100%;height:100%;object-fit:cover;object-position:50% 14%;display:block}
+.photo.has .badge{position:absolute;left:16px;right:16px;bottom:16px;background:rgba(10,18,36,.78);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.18);border-radius:18px;padding:12px 16px;color:#fff;display:flex;flex-direction:column;gap:2px}
+.photo.has .badge b{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:18px;letter-spacing:-.01em}
+.photo.has .badge span{font-size:13px;color:#CFE0FF}
+
+/* Animation */
+@keyframes fadeUp{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+@keyframes draw{from{stroke-dashoffset:1000}to{stroke-dashoffset:0}}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes ping{0%{transform:scale(1);opacity:.6}100%{transform:scale(3.2);opacity:0}}
+.fu{animation:fadeUp .9s cubic-bezier(.2,.7,.2,1) backwards}
+.d1{animation-delay:.1s}.d2{animation-delay:.25s}.d3{animation-delay:.4s}.d4{animation-delay:.55s}
+.draw{stroke-dasharray:1000;animation:draw 2.6s .5s ease-out backwards}
+.ping{transform-box:fill-box;transform-origin:center;animation:ping 2.2s ease-out infinite}
+a:focus-visible{outline:3px solid var(--sky);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*{animation:none !important;transition:none !important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<!-- ================= HERO ================= -->
+<section class="hero" id="home">
+  <div class="wrap">
+    <header class="nav fu">
+      <a class="brand" href="#home"><span class="logo">AIJ</span><span>Amirul Islam Joy</span></a>
+      <nav class="links">
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a class="cta" href="#contact">Hire me</a>
+      </nav>
+    </header>
+
+    <div class="hero-grid">
+      <div class="hero-text">
+        <div class="pill fu d1"><i></i>Digital Marketing Specialist</div>
+        <h1 class="fu d2">Hi, I'm <span>Amirul Islam Joy.</span></h1>
+        <p class="sub fu d3">Performance-driven marketer &amp; paid ads specialist.</p>
+        <p class="lead fu d3">I help e-commerce brands and businesses scale revenue through data-driven Meta Ads (Facebook &amp; Instagram), Google Ads, SEO and Klaviyo email automation.</p>
+        <div class="btns fu d4">
+          <a class="btn btn-white" href="#projects">View my projects</a>
+          <a class="btn btn-ghost" href="#contact">Get in touch</a>
+        </div>
+      </div>
+
+      <div class="card-glass fu d3">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
+          <span class="mono" style="color:#CFE0FF">Campaign growth</span>
+          <span class="mono tag-out">Illustrative trend</span>
+        </div>
+        <div class="chart">
+          <svg viewBox="0 0 520 300" role="img" aria-label="Illustrative rising growth trend line">
+            <defs>
+              <linearGradient id="areaFill" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#5E93FF" stop-opacity=".45"></stop>
+                <stop offset="1" stop-color="#5E93FF" stop-opacity="0"></stop>
+              </linearGradient>
+            </defs>
+            <g stroke="#FFFFFF" stroke-opacity=".1" stroke-width="1">
+              <line x1="0" y1="60" x2="520" y2="60"></line>
+              <line x1="0" y1="120" x2="520" y2="120"></line>
+              <line x1="0" y1="180" x2="520" y2="180"></line>
+              <line x1="0" y1="240" x2="520" y2="240"></line>
+            </g>
+            <path d="M0,236 C50,230 84,244 134,212 S214,196 258,168 S338,150 382,108 S462,64 510,34 L510,300 L0,300 Z" fill="url(#areaFill)"></path>
+            <path class="draw" pathLength="1000" d="M0,236 C50,230 84,244 134,212 S214,196 258,168 S338,150 382,108 S462,64 510,34" fill="none" stroke="#7DB4FF" stroke-width="4" stroke-linecap="round"></path>
+            <circle class="ping" cx="510" cy="34" r="8" fill="#7DB4FF"></circle>
+            <circle cx="510" cy="34" r="7" fill="#FFFFFF" stroke="#2559E8" stroke-width="3"></circle>
+          </svg>
+          <div class="chip a">Engagement <b>+35%</b></div>
+          <div class="chip b">Traffic <b>+50%</b></div>
+        </div>
+        <div class="mini">
+          <div><strong>35%</strong><span>engagement in 6 months</span></div>
+          <div><strong>20%</strong><span>higher email open rate</span></div>
+          <div><strong>50%</strong><span>more website traffic</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TOOLS STRIP ================= -->
+<section class="strip" aria-label="Tools and channels">
+  <div class="track">
+    <div>
+      <span>Meta Ads</span><i></i><span>Google Ads</span><i></i><span>SEO</span><i></i><span>Klaviyo</span><i></i><span>GA4</span><i></i><span>Google Tag Manager</span><i></i><span>Meta Pixel</span><i></i><span>Conversions API</span><i></i><span>YouTube SEO</span><i></i><span>PPC</span><i></i>
+    </div>
+    <div aria-hidden="true">
+      <span>Meta Ads</span><i></i><span>Google Ads</span><i></i><span>SEO</span><i></i><span>Klaviyo</span><i></i><span>GA4</span><i></i><span>Google Tag Manager</span><i></i><span>Meta Pixel</span><i></i><span>Conversions API</span><i></i><span>YouTube SEO</span><i></i><span>PPC</span><i></i>
+    </div>
+  </div>
+</section>
+
+<!-- ================= IMPACT ================= -->
+<section class="sec">
+  <div class="wrap">
+    <div class="head">
+      <div class="eyebrow">Impact in numbers</div>
+      <h2 class="h2">Results I can point to.</h2>
+    </div>
+    <div class="nums">
+      <div class="num"><div class="big">35<span>%</span></div><b>Social media engagement</b><p>Growth over six months.</p></div>
+      <div class="num"><div class="big">20<span>%</span></div><b>Email open rates</b><p>Lifted through advanced segmentation.</p></div>
+      <div class="num"><div class="big">50<span>%</span></div><b>Website traffic</b><p>Rise produced with SEO strategies.</p></div>
+      <div class="num"><div class="big">10</div><b>Promotional campaigns</b><p>Executed successfully across platforms.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ABOUT ================= -->
+<section class="sec about" id="about">
+  <div class="wrap about-grid">
+    <div class="photo has">
+      <img src="images/amirul-islam-joy.webp" alt="Amirul Islam Joy, digital marketing specialist" width="1400" height="1877">
+      <div class="badge"><b>Amirul Islam Joy</b><span>Digital Marketing Specialist &middot; Tongi, Gazipur</span></div>
+    </div>
+
+    <div class="about-text">
+      <div style="display:flex;flex-direction:column;gap:18px">
+        <div class="eyebrow">About me</div>
+        <h2 class="h2">Marketing that is measured, tracked and improved.</h2>
+        <p>I am a digital marketer skilled in SEO, social media marketing, Google Ads, Meta Ads, PPC advertising and Klaviyo email marketing automation.</p>
+        <p>I am proficient in campaign management, content marketing, audience targeting, GA4, Google Tag Manager, Meta Pixel, CAPI, performance analytics and conversion tracking, so every campaign supports data-driven business growth.</p>
+      </div>
+      <div class="info">
+        <div class="box">
+          <span class="mono">Education</span>
+          <h3>BBA in Marketing</h3>
+          <div style="color:var(--muted)">Tongi Govt. College, Gazipur</div>
+          <small>Graduated December 2024</small>
+        </div>
+        <div class="box">
+          <span class="mono">Languages</span>
+          <div class="lang"><b>Bangla (Bengali)</b><span>Native</span></div>
+          <div class="lang"><b>English</b><span>Professional</span></div>
+          <div class="lang"><b>Arabic</b><span>Professional</span></div>
+          <div class="lang"><b>German</b><span>Basic</span></div>
+          <div class="lang"><b>Italian</b><span>Basic</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SERVICES ================= -->
+<section class="sec" id="services">
+  <div class="wrap">
+    <div class="head">
+      <div class="eyebrow">What I do</div>
+      <h2 class="h2">Every channel that moves a brand forward.</h2>
+    </div>
+    <div class="bento">
+      <div class="svc big-blue">
+        <div class="top">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="5"></circle><circle cx="12" cy="12" r="1.2"></circle></svg>
+          <span class="k">Paid social</span>
+        </div>
+        <div><h3>Meta Ads on Facebook &amp; Instagram</h3><p>Sales campaigns and ad set optimization, with audience targeting and retargeting built for e-commerce promotion.</p></div>
+      </div>
+
+      <div class="svc dark">
+        <div class="top">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M16.5 16.5L21 21"></path></svg>
+          <span class="k">Search ads</span>
+        </div>
+        <div><h3>Google Ads &amp; PPC</h3><p>Pay-per-click advertising with campaign optimization, audience targeting and retargeting.</p></div>
+      </div>
+
+      <div class="svc ice">
+        <div class="top">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V10M12 20V4M19 20v-7"></path></svg>
+          <span class="k">Organic</span>
+        </div>
+        <div><h3>SEO &amp; keyword research</h3><p>Keyword research and on-page SEO that matches content to search intent and lifted traffic by 50%.</p></div>
+      </div>
+
+      <div class="svc white">
+        <div class="top">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"></rect><path d="M10 9l5 3-5 3z"></path></svg>
+          <span class="k">Video</span>
+        </div>
+        <div><h3>YouTube SEO &amp; content</h3><p>Optimized titles, descriptions and metadata for search discoverability, organic reach and engagement.</p></div>
+      </div>
+
+      <div class="svc white">
+        <div class="top">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"></rect><path d="M3 8l9 6 9-6"></path></svg>
+          <span class="k">Lifecycle</span>
+        </div>
+        <div><h3>Klaviyo email automation</h3><p>Welcome series, abandoned cart flows, lead capture and follow-up sequences that nurture subscribers.</p></div>
+      </div>
+
+      <div class="svc wide">
+        <div class="txt">
+          <div class="top" style="justify-content:flex-start;gap:14px;padding-bottom:10px">
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"></path></svg>
+            <span class="k">Data &amp; tracking</span>
+          </div>
+          <h3 style="font-size:clamp(26px,3vw,36px);line-height:1.1;letter-spacing:-.02em;padding-bottom:10px">Tracking &amp; analytics you can trust</h3>
+          <p>GA4, Google Tag Manager, Meta Pixel and Conversions API (CAPI) set up for accurate conversion tracking and performance reporting.</p>
+        </div>
+        <div class="chips"><span>GA4</span><span>Google Tag Manager</span><span>Meta Pixel</span><span>CAPI</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= EXPERIENCE ================= -->
+<section class="sec exp" id="experience">
+  <div class="wrap exp-grid">
+    <div class="exp-side">
+      <div class="eyebrow">Experience</div>
+      <h2 class="h2">Where I work now.</h2>
+    </div>
+    <div class="exp-main">
+      <div class="exp-top">
+        <div>
+          <h3>Social Media Marketing &amp; Paid Advertising</h3>
+          <p>gozzbuy &middot; E-commerce Business</p>
+        </div>
+        <div class="date">Aug 2025 &ndash; Present</div>
+      </div>
+      <ul>
+        <li>Meta Ads campaign management on Facebook and Instagram</li>
+        <li>Sales campaigns and ad set optimization</li>
+        <li>Meta Pixel, Conversions API (CAPI) and conversion tracking</li>
+        <li>Audience targeting, retargeting and campaign optimization</li>
+        <li>Social media marketing and e-commerce promotion</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PROJECTS ================= -->
+<section class="sec projects" id="projects">
+  <div class="wrap">
+    <div class="head">
+      <div class="eyebrow">Projects</div>
+      <h2 class="h2">Selected campaigns and projects.</h2>
+      <p>Work across paid ads, email marketing, analytics and YouTube SEO. Click any screenshot to enlarge it.</p>
+    </div>
+
+    <div class="projects-list">
+
+      <article class="proj" data-gallery>
+        <div class="media">
+          <div class="browser">
+            <div class="bar"><i></i><i></i><i></i><em>Campaign overview: 13 campaigns</em></div>
+            <button type="button" class="shot" aria-label="Enlarge screenshot"><img alt="Campaign overview: 13 campaigns" src="images/meta-1.webp"></button>
+          </div>
+          <div class="thumbs"><button type="button" class="thumb is-on" data-id="meta-1" data-cap="Campaign overview: 13 campaigns" aria-label="Show: Campaign overview: 13 campaigns"><img src="images/thumbs/meta-1.webp" alt=""></button><button type="button" class="thumb" data-id="meta-2" data-cap="Sales campaigns: reach and impressions" aria-label="Show: Sales campaigns: reach and impressions"><img src="images/thumbs/meta-2.webp" alt=""></button><button type="button" class="thumb" data-id="meta-3" data-cap="Campaign list, last 30 days" aria-label="Show: Campaign list, last 30 days"><img src="images/thumbs/meta-3.webp" alt=""></button></div>
+        </div>
+        <div class="ptext">
+          <div class="tags"><span>Meta Ads</span><span>Sales</span><span>Engagement</span><span>Awareness</span></div>
+          <h3>Meta Ads: sales, engagement and awareness campaigns</h3>
+          <p>Paid social campaigns managed in Meta Ads Manager for several businesses, built around three goals: sales, messaging engagement and reach.</p>
+          <ul><li>13 campaigns in one account view: $234.96 total spend, 1.19M impressions and 674K people reached</li><li>Awareness campaigns reached 203,245 people at $0.05 per 1,000 people reached</li><li>Engagement campaigns drove messaging conversations from $0.08 each</li><li>Sales campaigns delivered 232,607 impressions to 178,710 people on $111.69 spend</li></ul>
+        </div>
+      </article>
+
+      <article class="proj" data-gallery>
+        <div class="media">
+          <div class="browser">
+            <div class="bar"><i></i><i></i><i></i><em>GozzBuy subscribe form</em></div>
+            <button type="button" class="shot" aria-label="Enlarge screenshot"><img alt="GozzBuy subscribe form" src="images/email-1.webp"></button>
+          </div>
+          <div class="thumbs"><button type="button" class="thumb is-on" data-id="email-1" data-cap="GozzBuy subscribe form" aria-label="Show: GozzBuy subscribe form"><img src="images/thumbs/email-1.webp" alt=""></button><button type="button" class="thumb" data-id="email-2" data-cap="Subscribe form builder" aria-label="Show: Subscribe form builder"><img src="images/thumbs/email-2.webp" alt=""></button><button type="button" class="thumb" data-id="email-3" data-cap="Mailchimp script in WPCode header" aria-label="Show: Mailchimp script in WPCode header"><img src="images/thumbs/email-3.webp" alt=""></button><button type="button" class="thumb" data-id="email-4" data-cap="Cyber Monday popup with brand logo" aria-label="Show: Cyber Monday popup with brand logo"><img src="images/thumbs/email-4.webp" alt=""></button><button type="button" class="thumb" data-id="email-5" data-cap="Cyber Monday popup with product image" aria-label="Show: Cyber Monday popup with product image"><img src="images/thumbs/email-5.webp" alt=""></button></div>
+        </div>
+        <div class="ptext">
+          <div class="tags"><span>Email marketing</span><span>Mailchimp</span><span>WooCommerce</span><span>Lead capture</span></div>
+          <h3>GozzBuy: email capture and Cyber Monday popup</h3>
+          <p>Email capture setup for the GozzBuy online store: a branded subscribe form, the Mailchimp script connected to the WordPress shop, and a Cyber Monday popup with a discount offer.</p>
+          <ul><li>Built the subscribe form (email, first name, last name) for the GozzBuy audience list</li><li>Connected the Mailchimp script to the WooCommerce store through the WPCode global header</li><li>Designed a three-step popup flow: email capture, confirmation with a 20% OFF code, and follow-up</li><li>Prepared popup versions for mobile and desktop in the GozzBuy purple brand style</li></ul>
+        </div>
+      </article>
+
+      <article class="proj" data-gallery>
+        <div class="media">
+          <div class="browser">
+            <div class="bar"><i></i><i></i><i></i><em>Bid strategy report: Target CPA</em></div>
+            <button type="button" class="shot" aria-label="Enlarge screenshot"><img alt="Bid strategy report: Target CPA" src="images/google-1.webp"></button>
+          </div>
+          <div class="thumbs"><button type="button" class="thumb is-on" data-id="google-1" data-cap="Bid strategy report: Target CPA" aria-label="Show: Bid strategy report: Target CPA"><img src="images/thumbs/google-1.webp" alt=""></button><button type="button" class="thumb" data-id="google-2" data-cap="Bid strategy report: Maximize clicks" aria-label="Show: Bid strategy report: Maximize clicks"><img src="images/thumbs/google-2.webp" alt=""></button><button type="button" class="thumb" data-id="google-3" data-cap="Conversion columns setup" aria-label="Show: Conversion columns setup"><img src="images/thumbs/google-3.webp" alt=""></button><button type="button" class="thumb" data-id="google-4" data-cap="Modify columns menu" aria-label="Show: Modify columns menu"><img src="images/thumbs/google-4.webp" alt=""></button><button type="button" class="thumb" data-id="google-5" data-cap="Campaigns view and clicks chart" aria-label="Show: Campaigns view and clicks chart"><img src="images/thumbs/google-5.webp" alt=""></button></div>
+        </div>
+        <div class="ptext">
+          <div class="tags"><span>Google Ads</span><span>PPC</span><span>Bidding</span><span>Conversions</span></div>
+          <h3>Google Ads: bidding strategy and conversion reporting</h3>
+          <p>Search campaign setup and reporting in Google Ads, covering bid strategy reports, conversion columns and campaign-level cost data.</p>
+          <ul><li>Bid strategy reports for Target CPA and Maximize clicks</li><li>Conversion columns set up: conversions, cost per conversion and conversion rate</li><li>Campaign, budget and status review from the Campaigns view</li></ul>
+        </div>
+      </article>
+
+      <article class="proj" data-gallery>
+        <div class="media">
+          <div class="browser">
+            <div class="bar"><i></i><i></i><i></i><em>Search Console performance</em></div>
+            <button type="button" class="shot" aria-label="Enlarge screenshot"><img alt="Search Console performance" src="images/seo-1.webp"></button>
+          </div>
+          <div class="thumbs"><button type="button" class="thumb is-on" data-id="seo-1" data-cap="Search Console performance" aria-label="Show: Search Console performance"><img src="images/thumbs/seo-1.webp" alt=""></button><button type="button" class="thumb" data-id="seo-2" data-cap="Traffic sources by channel" aria-label="Show: Traffic sources by channel"><img src="images/thumbs/seo-2.webp" alt=""></button><button type="button" class="thumb" data-id="seo-3" data-cap="Revenue and active users dashboard" aria-label="Show: Revenue and active users dashboard"><img src="images/thumbs/seo-3.webp" alt=""></button></div>
+        </div>
+        <div class="ptext">
+          <div class="tags"><span>SEO</span><span>Search Console</span><span>GA4</span><span>Reporting</span></div>
+          <h3>SEO and analytics reporting</h3>
+          <p>Search and traffic reporting that shows what brings people to a site and what they do next.</p>
+          <ul><li>Search Console performance: clicks, impressions, CTR and average position by query, page, country and device</li><li>Traffic-source breakdowns by channel, from paid search to email and direct</li><li>Revenue, active-user and device dashboards for ongoing reporting</li></ul>
+        </div>
+      </article>
+
+      <article class="proj" data-gallery>
+        <div class="media">
+          <div class="browser">
+            <div class="bar"><i></i><i></i><i></i><em>Tag Manager overview and Tag Assistant</em></div>
+            <button type="button" class="shot" aria-label="Enlarge screenshot"><img alt="Tag Manager overview and Tag Assistant" src="images/gtm-1.webp"></button>
+          </div>
+          <div class="thumbs"><button type="button" class="thumb is-on" data-id="gtm-1" data-cap="Tag Manager overview and Tag Assistant" aria-label="Show: Tag Manager overview and Tag Assistant"><img src="images/thumbs/gtm-1.webp" alt=""></button><button type="button" class="thumb" data-id="gtm-2" data-cap="Google tags found" aria-label="Show: Google tags found"><img src="images/thumbs/gtm-2.webp" alt=""></button><button type="button" class="thumb" data-id="gtm-3" data-cap="Install Tag Manager snippets" aria-label="Show: Install Tag Manager snippets"><img src="images/thumbs/gtm-3.webp" alt=""></button></div>
+        </div>
+        <div class="ptext">
+          <div class="tags"><span>Google Tag Manager</span><span>GA4</span><span>Tracking</span></div>
+          <h3>Google Tag Manager and GA4 tracking setup</h3>
+          <p>Tracking foundation for a website: Tag Manager installed on every page and checked with Tag Assistant.</p>
+          <ul><li>Installed the Google Tag Manager head and body snippets on the site</li><li>Verified the Google tag and GA4 measurement ID with Tag Assistant</li><li>Container ready for GA4, Meta Pixel and conversion events</li></ul>
+        </div>
+      </article>
+
+      <article class="proj" data-gallery>
+        <div class="media">
+          <div class="browser">
+            <div class="bar"><i></i><i></i><i></i><em>Klaviyo flow</em></div>
+            <div class="shot ph"><span>Add watermarked screenshot</span></div>
+          </div>
+          <div class="thumbs"><div class="thumb">Promotional email</div><div class="thumb">Lead-capture form</div></div>
+        </div>
+        <div class="ptext">
+          <div class="tags"><span>Klaviyo</span><span>Email automation</span><span>E-book</span></div>
+          <h3>The Soils of Bangladesh: e-book email marketing</h3>
+          <p>A one-month Klaviyo workflow built to turn interested readers into e-book subscribers.</p>
+          <ul><li>Set up a one-month email automation workflow to promote the e-book</li><li>Developed lead-capture workflows to collect interested readers&#x27; contact information</li><li>Created promotional emails and follow-up sequences to nurture leads and encourage subscriptions</li></ul>
+        </div>
+      </article>
+
+      <article class="proj" data-gallery>
+        <div class="media">
+          <div class="browser">
+            <div class="bar"><i></i><i></i><i></i><em>YouTube Studio</em></div>
+            <div class="shot ph"><span>Add watermarked screenshot</span></div>
+          </div>
+          <div class="thumbs"><div class="thumb">Title &amp; description</div><div class="thumb">Keyword research</div></div>
+        </div>
+        <div class="ptext">
+          <div class="tags"><span>YouTube SEO</span><span>Content marketing</span><span>Keywords</span></div>
+          <h3>Vigo Book: YouTube video SEO</h3>
+          <p>Search-focused optimization for a video content project, aimed at better discoverability and organic reach.</p>
+          <ul><li>Conducted keyword research to find relevant search terms for the videos</li><li>Optimized titles, descriptions and metadata to match target keywords and search intent</li><li>Applied YouTube content marketing strategies to support organic reach and audience engagement</li></ul>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ================= SKILLS ================= -->
+<section class="sec" id="skills">
+  <div class="wrap">
+    <div class="head">
+      <div class="eyebrow">Skills</div>
+      <h2 class="h2">The toolkit behind the results.</h2>
+    </div>
+    <div class="skills">
+      <div class="skill"><h3>Digital Marketing &amp; SEO</h3><div class="chips2"><span>SEO</span><span>Keyword Research</span><span>On-Page SEO</span><span>Social Media Marketing</span><span>Content Marketing</span><span>YouTube SEO</span></div></div>
+      <div class="skill"><h3>Paid Advertising</h3><div class="chips2"><span>Google Ads</span><span>PPC Advertising</span><span>Meta Ads</span><span>Campaign Optimization</span><span>Audience Targeting</span><span>Retargeting</span></div></div>
+      <div class="skill"><h3>Email Marketing &amp; Automation</h3><div class="chips2"><span>Klaviyo</span><span>Email Campaign Management</span><span>Welcome Series</span><span>Abandoned Cart Flows</span><span>Email Copywriting</span></div></div>
+      <div class="skill"><h3>Analytics &amp; Conversion Tracking</h3><div class="chips2"><span>Google Analytics 4 (GA4)</span><span>Google Tag Manager</span><span>Meta Pixel</span><span>Conversions API (CAPI)</span><span>Performance Analytics</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div class="head">
+      <div class="eyebrow">Contact</div>
+      <h2>Let's grow your brand with data.</h2>
+      <p>Need help with Meta Ads, Google Ads, SEO or email automation? Tell me about your business and I will reply.</p>
+    </div>
+    <div class="cards">
+      <a class="mail" href="mailto:amir6joy@gmail.com" target="_blank" rel="noopener">
+        <span class="mono">Email me</span>
+        <strong>amir6joy@gmail.com</strong>
+      </a>
+      <div class="info-card"><span class="mono">Phone</span><strong>+880 1540 344396</strong></div>
+      <div class="info-card"><span class="mono">Based in</span><strong>Tongi, Gazipur, Bangladesh</strong></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>&copy; 2026 Amirul Islam Joy. All rights reserved.</span>
+    <span>Digital Marketer &middot; Social Media &middot; SEO &middot; Email Automation</span>
+  </div>
+</footer>
+
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Screenshot preview"><button type="button" aria-label="Close preview">&times;</button><img alt=""></div>
+<script>
+(function(){
+  var FULL = {"meta-1": "images/meta-1.webp", "meta-2": "images/meta-2.webp", "meta-3": "images/meta-3.webp", "email-1": "images/email-1.webp", "email-2": "images/email-2.webp", "email-3": "images/email-3.webp", "email-4": "images/email-4.webp", "email-5": "images/email-5.webp", "google-1": "images/google-1.webp", "google-2": "images/google-2.webp", "google-3": "images/google-3.webp", "google-4": "images/google-4.webp", "google-5": "images/google-5.webp", "seo-1": "images/seo-1.webp", "seo-2": "images/seo-2.webp", "seo-3": "images/seo-3.webp", "gtm-1": "images/gtm-1.webp", "gtm-2": "images/gtm-2.webp", "gtm-3": "images/gtm-3.webp"};
+  var lb = document.getElementById('lb'), lbImg = lb.querySelector('img');
+  function setMain(g, t){
+    var img = g.querySelector('.shot img'), id = t.getAttribute('data-id'), cap = t.getAttribute('data-cap');
+    img.src = FULL[id]; img.alt = cap; img.setAttribute('data-id', id);
+    var em = g.querySelector('.bar em'); if (em) em.textContent = cap;
+    g.querySelectorAll('.thumb').forEach(function(x){ x.classList.toggle('is-on', x === t); });
+  }
+  document.querySelectorAll('[data-gallery]').forEach(function(g){
+    var ts = g.querySelectorAll('button.thumb[data-id]');
+    ts.forEach(function(t){ t.addEventListener('click', function(){ setMain(g, t); }); });
+    if (ts.length) {
+      var img = g.querySelector('.shot img');
+      if (img && !img.getAttribute('src')) setMain(g, ts[0]);
+      g.querySelector('button.shot').addEventListener('click', function(){
+        var i = g.querySelector('.shot img');
+        lbImg.src = i.src; lbImg.alt = i.alt; lb.classList.add('on');
+      });
+    }
+  });
+  function close(){ lb.classList.remove('on'); lbImg.removeAttribute('src'); }
+  lb.addEventListener('click', close);
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') close(); });
+})();
+</script>
+
+</body>
+</html>
